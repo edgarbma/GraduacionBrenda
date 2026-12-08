@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fiesta de Graduación | Alejandra Flores</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #140d10;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    font-family: 'Cormorant Garamond', serif;
+    color: #2b1d20;
+}
+
+/* Fondo oscuro con acento rosado */
+.fondo {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at top, #362226 0%, #140d10 70%);
+    z-index: -1;
+}
+
+/* Tarjeta principal */
+.tarjeta {
+    width: 100%;
+    max-width: 700px;
+    min-height: 1050px;
+    background:
+        radial-gradient(ellipse at center, #fffafb 50%, #ffe6eb 100%);
+    position: relative;
+    padding: 55px 35px;
+    text-align: center;
+    border: 3px solid #FFB5C0;
+    outline: 2px solid #9e5f6b;
+    outline-offset: 7px;
+    box-shadow: 0 0 50px rgba(255, 181, 192, 0.35);
+    overflow: hidden;
+}
+
+/* Marco ornamental */
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid #FFB5C0;
+    pointer-events: none;
+}
+
+.decoracion {
+    color: #d47a88;
+    font-size: 24px;
+    letter-spacing: 8px;
+}
+
+.birrete {
+    font-size: 95px;
+    margin-top: 20px;
+    filter: drop-shadow(0 5px 5px rgba(212, 122, 136, 0.45));
+}
+
+.titulo {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 8vw, 85px);
+    color: #c96b7a;
+    margin-top: 15px;
+    line-height: 1.2;
+}
+
+.nombre {
+    font-size: 42px;
+    color: #b85b6a;
+    margin-top: 15px;
+    font-weight: 500;
+    text-shadow: 2px 3px 6px rgba(184, 91, 106, 0.35);
+}
+
+.linea {
+    width: 65%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #FFB5C0,
+        transparent
+    );
+    margin: 25px auto;
+}
+
+.mensaje {
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 25px auto;
+    max-width: 520px;
+}
+
+.fecha {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.fecha-lateral {
+    font-size: 30px;
+    flex: 1;
+}
+
+.circulo {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #FFB5C0;
+    color: #2b1d20;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    border: 5px solid #fffafb;
+    outline: 2px solid #d47a88;
+    flex-shrink: 0;
+}
+
+.mes {
+    font-size: 27px;
+    color: #2b1d20;
+    margin-bottom: 10px;
+}
+
+.anio {
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+/* Estilos compartidos para botones interactivos */
+.btn-tarjeta {
+    text-decoration: none;
+    border-radius: 60px;
+    padding: 18px 25px;
+    margin: 20px auto;
+    max-width: 440px;
+    font-size: 26px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 6px 15px rgba(184, 91, 106, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(184, 91, 106, 0.35);
+}
+
+.btn-tarjeta:active {
+    transform: translateY(0);
+}
+
+/* Botón Ubicación */
+.btn-ubicacion {
+    background: linear-gradient(135deg, #FFB5C0, #e38c99);
+    color: #2b1d20;
+    margin-top: 35px;
+}
+
+/* Botón Confirmar Asistencia */
+.btn-confirmar {
+    background: linear-gradient(135deg, #c96b7a, #a84e5d);
+    color: #fffafb;
+    border: 2px solid #FFB5C0;
+}
+
+.btn-icono {
+    font-size: 36px;
+}
+
+.decoracion-final {
+    font-size: 40px;
+    color: #d47a88;
+    margin-top: 25px;
+}
+
+/* Birretes decorativos */
+.birrete-decorativo {
+    position: absolute;
+    font-size: 85px;
+    opacity: 0.95;
+}
+
+.birrete-1 {
+    top: -20px;
+    right: -15px;
+    transform: rotate(20deg);
+}
+
+.birrete-2 {
+    bottom: -15px;
+    left: -15px;
+    transform: rotate(-20deg);
+}
+
+@media (max-width: 500px) {
+    .tarjeta {
+        min-height: auto;
+        padding: 40px 20px;
+    }
+
+    .birrete {
+        font-size: 70px;
+    }
+
+    .nombre {
+        font-size: 32px;
+    }
+
+    .mensaje {
+        font-size: 23px;
+    }
+
+    .fecha-lateral {
+        font-size: 22px;
+    }
+
+    .circulo {
+        width: 105px;
+        height: 105px;
+        font-size: 55px;
+    }
+
+    .btn-tarjeta {
+        font-size: 21px;
+        padding: 15px 20px;
+    }
+
+    .btn-icono {
+        font-size: 28px;
+    }
+
+    .birrete-decorativo {
+        font-size: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo"></div>
+
+<div class="tarjeta">
+
+    <div class="birrete-decorativo birrete-1">🎓</div>
+    <div class="birrete-decorativo birrete-2">🎓</div>
+
+    <div class="decoracion">✦ ❧ ✦ ❧ ✦</div>
+
+    <div class="birrete">🎓</div>
+
+    <h1 class="titulo">
+        Fiesta de Graduación
+    </h1>
+
+    <h2 class="nombre">
+        Brenda Gisela Molina
+    </h2>
+
+    <div class="linea"></div>
+
+    <p class="mensaje">
+        Hoy culmino una etapa de mi vida, y quiero
+        compartir contigo este logro.
+    </p>
+
+    <div class="fecha">
+
+        <div class="fecha-lateral">
+            Jueves
+        </div>
+
+        <div>
+            <div class="mes">DICIEMBRE</div>
+            <div class="circulo">17</div>
+            <div class="anio">2026</div>
+        </div>
+
+        <div class="fecha-lateral">
+            6:00 pm
+        </div>
+
+    </div>
+
+    <!-- BOTÓN UBICACIÓN: Pega tu enlace de Google Maps dentro de href="" -->
+    <a href="https://maps.app.goo.gl/HKMTRzu2SSVE6bXB8" target="_blank" rel="noopener noreferrer" class="btn-tarjeta btn-ubicacion">
+        <span class="btn-icono">📍</span>
+        <span>
+            Restaurantes Los Poblanos
+        </span>
+    </a>
+
+    <!-- BOTÓN CONFIRMAR: Pega tu enlace de WhatsApp o formulario dentro de href="" -->
+    <a href="https://wa.link/zngxpb" target="_blank" rel="noopener noreferrer" class="btn-tarjeta btn-confirmar">
+        <span class="btn-icono">💌</span>
+        <span>
+            Confirmar Asistencia
+        </span>
+    </a>
+
+    <div class="decoracion-final">
+        ✦ ❧ ✦
+    </div>
+
+</div>
+
+</body>
+</html>
